@@ -41,4 +41,6 @@ ssh akop 'nginx -t && systemctl reload nginx'
 
 Cópias das configs anteriores: `/root/nginx-backup/` no droplet.
 
+O certificado do alekop.com é renovado pelo certbot no modo webroot, nesta mesma pasta (`/etc/letsencrypt/renewal/alekop.com.conf`). Se o site mudar de pasta, atualize esse arquivo e confira com `certbot renew --cert-name alekop.com --dry-run`.
+
 O akop.com.br (`/var/www/akop.com.br/public_html`, Laravel do repositório `ale-kop/akop`) é outro projeto, com deploy próprio.
