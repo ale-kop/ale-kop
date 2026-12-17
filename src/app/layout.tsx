@@ -15,7 +15,18 @@ export const metadata: Metadata = {
       'Aleksandr Kopelevitch (Ale Kop) - Comunicação, sistemas e processos',
   },
   description:
-    'Sou Aleksandr Kopelevitch, o Ale Kop. Há mais de 20 anos atendo empresas e pessoas com comunicação, integração de sistemas, posicionamento e desenvolvimento de produtos.',
+    'Sou Aleksandr Kopelevitch, o Ale Kop. Há mais de 20 anos atendo empresas e pessoas com comunicação, integração de sistemas, posicionamento e produtos.',
+  alternates: { canonical: '/' },
+  authors: [{ name: 'Aleksandr Kopelevitch', url: '/' }],
+  openGraph: {
+    type: 'profile',
+    locale: 'pt_BR',
+    url: '/',
+    siteName: 'Ale Kop',
+    firstName: 'Aleksandr',
+    lastName: 'Kopelevitch',
+  },
+  twitter: { card: 'summary_large_image', creator: '@alekopcom' },
 }
 
 export default function RootLayout({

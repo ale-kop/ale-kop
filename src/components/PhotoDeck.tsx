@@ -61,13 +61,16 @@ export function PhotoDeck({ photos }: { photos: Array<DeckPhoto> }) {
               aria-hidden={depth !== 0}
               className="absolute inset-0 translate-x-(--x) rotate-(--r) overflow-hidden rounded-2xl bg-zinc-100 shadow-lg ring-1 shadow-zinc-800/10 ring-zinc-900/5 transition-[translate,rotate] duration-300 ease-out group-hover:translate-x-(--hx) group-hover:rotate-(--hr) motion-reduce:transition-none dark:bg-zinc-800 dark:shadow-black/40 dark:ring-white/10"
             >
-              <Image
-                src={photo.src}
-                alt={depth === 0 ? photo.alt : ''}
-                sizes="(min-width: 1024px) 24rem, 20rem"
-                className="h-full w-full object-cover"
-                priority={photoIndex === 0}
-              />
+              {/* Cartas mais fundas ficam escondidas: só carregam ao subir. */}
+              {depth < slots.length && (
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  sizes="(min-width: 1024px) 24rem, 20rem"
+                  className="h-full w-full object-cover"
+                  priority={photoIndex === 0}
+                />
+              )}
             </div>
           )
         })}

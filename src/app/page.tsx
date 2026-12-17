@@ -5,29 +5,29 @@ import clsx from 'clsx'
 import { Container } from '@/components/Container'
 import { PhotoDeck } from '@/components/PhotoDeck'
 import { LinkedInIcon, XIcon } from '@/components/SocialIcons'
-import image1 from '@/images/photos/image-1.jpg'
-import image2 from '@/images/photos/image-2.jpg'
-import image3 from '@/images/photos/image-3.jpg'
-import image4 from '@/images/photos/image-4.jpg'
-import image5 from '@/images/photos/image-5.jpg'
-import image6 from '@/images/photos/image-6.jpg'
-import image7 from '@/images/photos/image-7.jpg'
-import image8 from '@/images/photos/image-8.jpg'
-import image9 from '@/images/photos/image-9.jpg'
+import image1 from '@/images/photos/image-1.webp'
+import image2 from '@/images/photos/image-2.webp'
+import image3 from '@/images/photos/image-3.webp'
+import image4 from '@/images/photos/image-4.webp'
+import image5 from '@/images/photos/image-5.webp'
+import image6 from '@/images/photos/image-6.webp'
+import image7 from '@/images/photos/image-7.webp'
+import image8 from '@/images/photos/image-8.webp'
+import image9 from '@/images/photos/image-9.webp'
 import { type Client, clients, site } from '@/lib/site'
 
 // Ordem do baralho: a primeira fica em cima.
 const photos = [
-  image1,
-  image3,
-  image4,
-  image6,
-  image7,
-  image8,
-  image2,
-  image5,
-  image9,
-].map((src) => ({ src, alt: '' }))
+  { src: image1, alt: 'Mesa com pastas, anotações e celular' },
+  { src: image3, alt: 'Diagrama de integração de sistemas desenhado a lápis' },
+  { src: image4, alt: 'Conversa no celular ao lado de um checklist' },
+  { src: image6, alt: 'Proposta comercial impressa com anotações' },
+  { src: image7, alt: 'Caderno com rascunhos riscados até sobrar o essencial' },
+  { src: image8, alt: 'Fluxograma de post-its na parede' },
+  { src: image2, alt: 'Fichário de fichas organizado' },
+  { src: image5, alt: 'Quadro de tarefas com post-its' },
+  { src: image9, alt: 'Pastas de arquivo organizadas na prateleira' },
+]
 
 function SocialLink({
   className,
@@ -128,9 +128,37 @@ function Clients() {
   )
 }
 
+// Dados estruturados (schema.org) para o Google entender quem é a pessoa.
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  alternateName: site.shortName,
+  url: 'https://alekop.com/',
+  image: 'https://alekop.com/opengraph-image.jpg',
+  email: `mailto:${site.email}`,
+  sameAs: [site.social.linkedin, site.social.x],
+  worksFor: {
+    '@type': 'Organization',
+    name: 'AKOP',
+    url: 'https://akop.com.br',
+  },
+  knowsAbout: [
+    'Comunicação',
+    'Integração de sistemas',
+    'Processos',
+    'SEO',
+    'Posicionamento',
+  ],
+}
+
 export default function Home() {
   return (
     <Container className="mt-16 sm:mt-32">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
       <div className="grid grid-cols-1 gap-y-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-12">
         <div className="lg:pl-20">
           <PhotoDeck photos={photos} />
