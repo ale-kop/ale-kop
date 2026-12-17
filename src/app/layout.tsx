@@ -11,10 +11,10 @@ export const metadata: Metadata = {
   ),
   title: {
     template: '%s - Ale Kop',
-    default: 'Ale Kop (Aleksandr Kopelevitch) · Comunicação e sistemas',
+    default: 'Ale Kop · IA, Comunicação e Integração',
   },
   description:
-    'Sou Aleksandr Kopelevitch, o Ale Kop. Há mais de 20 anos atendo empresas e pessoas com comunicação, integração de sistemas, posicionamento e produtos.',
+    'Sou Aleksandr Kopelevitch (Ale Kop). Atendo empresas usando IA para deixar a tecnologia mais acessível no seu dia-a-dia.',
   alternates: { canonical: '/' },
   authors: [{ name: 'Aleksandr Kopelevitch', url: '/' }],
   openGraph: {
