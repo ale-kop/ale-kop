@@ -14,7 +14,7 @@ set -euo pipefail
 HOST=akop
 DEST=/var/www/alekop.com/public_html
 SITE=https://alekop.com
-PAGES=(/ /sobre/ /projetos/ /clientes/ /robots.txt)
+PAGES=(/ /robots.txt)
 
 DRY_RUN=0
 for arg in "$@"; do

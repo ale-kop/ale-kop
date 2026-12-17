@@ -1,20 +1,18 @@
 import Link from 'next/link'
 
 import { ContainerInner, ContainerOuter } from '@/components/Container'
+import { LinkedInIcon, XIcon } from '@/components/SocialIcons'
+import { site } from '@/lib/site'
 
-function NavLink({
-  href,
-  children,
-}: {
-  href: string
-  children: React.ReactNode
+function SocialLink({
+  icon: Icon,
+  ...props
+}: React.ComponentPropsWithoutRef<typeof Link> & {
+  icon: React.ComponentType<{ className?: string }>
 }) {
   return (
-    <Link
-      href={href}
-      className="transition hover:text-teal-500 dark:hover:text-teal-400"
-    >
-      {children}
+    <Link className="group -m-1 p-1" {...props}>
+      <Icon className="h-6 w-6 fill-zinc-500 transition group-hover:fill-teal-500 dark:fill-zinc-400 dark:group-hover:fill-teal-400" />
     </Link>
   )
 }
@@ -26,10 +24,17 @@ export function Footer() {
         <div className="border-t border-zinc-100 pt-10 pb-16 dark:border-zinc-700/40">
           <ContainerInner>
             <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
-              <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">
-                <NavLink href="/sobre">Sobre</NavLink>
-                <NavLink href="/projetos">Projetos</NavLink>
-                <NavLink href="/clientes">Clientes</NavLink>
+              <div className="flex gap-6">
+                <SocialLink
+                  href={site.social.linkedin}
+                  aria-label="Siga no LinkedIn"
+                  icon={LinkedInIcon}
+                />
+                <SocialLink
+                  href={site.social.x}
+                  aria-label="Siga no X"
+                  icon={XIcon}
+                />
               </div>
               <p className="text-sm text-zinc-400 dark:text-zinc-500">
                 &copy; {new Date().getFullYear()} Aleksandr Kopelevitch. Todos

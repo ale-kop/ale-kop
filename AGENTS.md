@@ -28,7 +28,7 @@ Personal site of Aleksandr Kopelevitch (Ale Kop). Fully static: `npm run build` 
 ## Language
 - **Portuguese (pt-BR):** everything a visitor reads (page text, `metadata` titles/descriptions, `aria-label`, `alt`), `README.md`, commit messages after the prefix (`feat: página de palestras`) and code comments.
 - **English:** identifiers (components, functions, variables, files under `src/components`), and this file.
-- Route folders are Portuguese because they are URLs (`/sobre`, `/projetos`, `/clientes`).
+- Route folders, if a page is ever added, are Portuguese because they are URLs.
 
 ## Commands
 ```bash
@@ -44,16 +44,15 @@ npx prettier --write src
 - **Other folders on the droplet are not this site:** `/var/www/akop.com.br/public_html` is akop.com.br, the AKOP Laravel app (repo `ale-kop/akop`, deployed with its own `Envoy.blade.php`, Supervisor workers `akop:*` that must keep running). Never touch it from this repo.
 - **Publish content** (no nginx reload needed): `npm run deploy` (`deploy/deploy.sh`). It refuses unless you are on `main` with a clean tree equal to `origin/main`, runs lint, `tsc --noEmit` and the build, rsyncs `out/` to `/var/www/alekop.com/public_html/` with `--delete`, hands the files to www-data and checks the live URLs below. `npm run deploy -- --dry-run` stops before publishing and lists what rsync would change. Keep the script and this section in sync.
 - **Change nginx:** edit `deploy/nginx-alekop.conf`, copy it to the server, run `nginx -t` and reload only if it passes; restore the previous file otherwise. Previous configs are backed up in `/root/nginx-backup/` on the droplet.
-- **After any deploy, verify** (the script does it): `/`, `/sobre/`, `/projetos/`, `/clientes/` and `/robots.txt` must return 200, and an unknown URL must return 404. When adding a page, add it to `PAGES` in `deploy/deploy.sh`.
+- **After any deploy, verify** (the script does it): `/` and `/robots.txt` must return 200, and an unknown URL must return 404. When adding a page, add it to `PAGES` in `deploy/deploy.sh`.
 - Deploying and changing the server are outward-facing: do them only when the user asks.
 - **Repo history:** `ale-kop/ale-kop` `main` was force-replaced on 2026-12-16 by this site; the old Laravel history lives in `ale-kop/akop` (local `~/projects/akop`, now the AKOP company site).
 
 ## Structure
 - `src/lib/site.ts` — single source for name, e-mail, social links and the client list. Pages read from here; never hardcode the e-mail or social URLs elsewhere.
-- `src/app/page.tsx` — home: hero + social links, photo strip (`Photos`), service cards (`Card`), contact card and client card.
-- `src/app/sobre`, `src/app/projetos`, `src/app/clientes` — one folder per page, each exporting `metadata`.
-- `src/components/` — Spotlight components (`Container`, `Card`, `Button`, `SimpleLayout`, `Header`, `Footer`, `SocialIcons`). The nav lives in both `Header.tsx` (mobile + desktop) and `Footer.tsx`: update all three lists when adding a page.
-- `src/images/` — `avatar.jpg` (header), `portrait.jpg` (Sobre), `photos/image-1..5.jpg` (home strip), `logos/` (clients and AKOP).
+- `src/app/page.tsx` — the only page (since 2026-12-17 `/sobre`, `/projetos` and `/clientes` were merged into it): bio text, photo deck (`PhotoDeck`), social links + e-mail and the "Alguns clientes e projetos" card, which lists every entry of `clients` in `site.ts` (add entries there).
+- `src/components/` — Spotlight components (`Container`, `Card`, `Button`, `SimpleLayout`, `Header`, `Footer`, `SocialIcons`) plus `PhotoDeck` (client component: stacked photos, click sends the top one to the back). There is no nav menu: `Header.tsx` holds only the theme toggle and `Footer.tsx` shows the social links. If a page is ever added, a nav has to come back.
+- `src/images/` — `portrait.jpg` (top card of the deck), `photos/image-1..5.jpg` (rest of the deck), `logos/` (clients and AKOP).
 - `src/app/icon.png` — favicon.
 - `deploy/nginx-alekop.conf` — the live nginx config for alekop.com (static only, see Production).
 - `deploy/deploy.sh` — `npm run deploy` (see Production).
@@ -61,6 +60,6 @@ npx prettier --write src
 ## Frontend rules
 - **Follow Spotlight.** Reuse its components and class patterns (zinc palette, `teal-500` accents, `rounded-2xl` bordered panels, `text-4xl sm:text-5xl` page titles). Don't add a UI library or a second accent color.
 - Every color class needs its `dark:` counterpart.
-- New list-style pages use `SimpleLayout` + `Card` like `projetos` and `clientes`.
+- New list-style pages, if any, use `SimpleLayout` + `Card`.
 - Client logos are PNGs drawn for a white background: always put them on a `bg-white` tile, even in dark mode.
 - Use `next/image` with static imports, so width and height are known at build time.

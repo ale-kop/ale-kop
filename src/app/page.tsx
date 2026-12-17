@@ -2,35 +2,56 @@ import Image from 'next/image'
 import Link from 'next/link'
 import clsx from 'clsx'
 
-import { Button } from '@/components/Button'
-import { Card } from '@/components/Card'
 import { Container } from '@/components/Container'
+import { PhotoDeck } from '@/components/PhotoDeck'
 import { LinkedInIcon, XIcon } from '@/components/SocialIcons'
 import image1 from '@/images/photos/image-1.jpg'
 import image2 from '@/images/photos/image-2.jpg'
 import image3 from '@/images/photos/image-3.jpg'
 import image4 from '@/images/photos/image-4.jpg'
 import image5 from '@/images/photos/image-5.jpg'
+import portraitImage from '@/images/portrait.jpg'
 import { type Client, clients, site } from '@/lib/site'
+
+const photos = [
+  { src: portraitImage, alt: 'Aleksandr Kopelevitch' },
+  { src: image1, alt: '' },
+  { src: image2, alt: '' },
+  { src: image3, alt: '' },
+  { src: image4, alt: '' },
+  { src: image5, alt: '' },
+]
+
+function SocialLink({
+  className,
+  href,
+  children,
+  icon: Icon,
+}: {
+  className?: string
+  href: string
+  icon: React.ComponentType<{ className?: string }>
+  children: React.ReactNode
+}) {
+  return (
+    <li className={clsx(className, 'flex')}>
+      <Link
+        href={href}
+        className="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
+      >
+        <Icon className="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500" />
+        <span className="ml-4">{children}</span>
+      </Link>
+    </li>
+  )
+}
 
 function MailIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
       <path
-        d="M2.75 7.75a3 3 0 0 1 3-3h12.5a3 3 0 0 1 3 3v8.5a3 3 0 0 1-3 3H5.75a3 3 0 0 1-3-3v-8.5Z"
-        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
-      />
-      <path
-        d="m4 6 6.024 5.479a2.915 2.915 0 0 0 3.952 0L20 6"
-        className="stroke-zinc-400 dark:stroke-zinc-500"
+        fillRule="evenodd"
+        d="M6 5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H6Zm.245 2.187a.75.75 0 0 0-.99 1.126l6.25 5.5a.75.75 0 0 0 .99 0l6.25-5.5a.75.75 0 0 0-.99-1.126L12 12.251 6.245 7.187Z"
       />
     </svg>
   )
@@ -59,88 +80,6 @@ function BriefcaseIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
-function ArrowRightIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
-      <path
-        d="M6.75 5.75 9.25 8l-2.5 2.25"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
-const services = [
-  {
-    eyebrow: 'Consultoria AKOP',
-    title: 'O que sua empresa sabe, trabalhando por você',
-    description:
-      'Conversas no WhatsApp, planilhas, pastas no Drive e o que está na cabeça das pessoas viram registro, processo e ação. Sem trocar os sistemas que você já usa.',
-    href: '/projetos',
-    cta: 'Ver projetos',
-  },
-  {
-    eyebrow: 'Integração de sistemas',
-    title: 'Sistemas que conversam entre si',
-    description:
-      'Mais de 20 anos integrando sistemas em empresas de todos os tamanhos: Digibee, SAP, filas e bancos de dados. Regra antes da IA: a automação faz só o que foi combinado, com confirmação e registro de tudo.',
-    href: '/projetos',
-    cta: 'Ver projetos',
-  },
-  {
-    eyebrow: 'Comunicação e vendas',
-    title: 'Comunicar é garantir que a mensagem foi entendida',
-    description:
-      'Planos de comunicação entre equipes e lideranças, campanhas de SEO, posicionamento e propostas comerciais. Falar e escrever pouco, de forma objetiva, se treina.',
-    href: '/sobre',
-    cta: 'Saiba mais',
-  },
-]
-
-function Service({ service }: { service: (typeof services)[number] }) {
-  return (
-    <Card as="article">
-      <Card.Title href={service.href}>{service.title}</Card.Title>
-      <Card.Eyebrow decorate>{service.eyebrow}</Card.Eyebrow>
-      <Card.Description>{service.description}</Card.Description>
-      <Card.Cta>{service.cta}</Card.Cta>
-    </Card>
-  )
-}
-
-function SocialLink({
-  icon: Icon,
-  ...props
-}: React.ComponentPropsWithoutRef<typeof Link> & {
-  icon: React.ComponentType<{ className?: string }>
-}) {
-  return (
-    <Link className="group -m-1 p-1" {...props}>
-      <Icon className="h-6 w-6 fill-zinc-500 transition group-hover:fill-zinc-600 dark:fill-zinc-400 dark:group-hover:fill-zinc-300" />
-    </Link>
-  )
-}
-
-function Contact() {
-  return (
-    <div className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40">
-      <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-        <MailIcon className="h-6 w-6 flex-none" />
-        <span className="ml-3">Vamos conversar</span>
-      </h2>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-        Conte o seu caso em poucas linhas. Se eu puder ajudar, marcamos uma
-        conversa de 30 minutos.
-      </p>
-      <Button href={`mailto:${site.email}`} className="mt-6 w-full">
-        {site.email}
-      </Button>
-    </div>
-  )
-}
-
 function ClientItem({ client }: { client: Client }) {
   return (
     <li className="flex items-center gap-4">
@@ -153,11 +92,11 @@ function ClientItem({ client }: { client: Client }) {
         />
       </div>
       <dl className="flex flex-auto flex-col">
-        <dt className="sr-only">Cliente</dt>
+        <dt className="sr-only">Nome</dt>
         <dd className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
           {client.name}
         </dd>
-        <dt className="sr-only">Setor</dt>
+        <dt className="sr-only">Descrição</dt>
         <dd className="text-xs text-zinc-500 dark:text-zinc-400">
           {client.sector}
         </dd>
@@ -171,97 +110,76 @@ function Clients() {
     <div className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40">
       <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
         <BriefcaseIcon className="h-6 w-6 flex-none" />
-        <span className="ml-3">Alguns clientes</span>
+        <span className="ml-3">Alguns clientes e projetos</span>
       </h2>
       <ol className="mt-6 space-y-4">
-        {clients.slice(0, 5).map((client) => (
+        {clients.map((client) => (
           <ClientItem key={client.name} client={client} />
         ))}
       </ol>
-      <Button
-        href="/clientes"
-        variant="secondary"
-        className="group mt-6 w-full"
-      >
-        Ver todos os clientes
-        <ArrowRightIcon className="h-4 w-4 stroke-zinc-400 transition group-active:stroke-zinc-600 dark:group-hover:stroke-zinc-50 dark:group-active:stroke-zinc-50" />
-      </Button>
-    </div>
-  )
-}
-
-function Photos() {
-  let rotations = ['rotate-2', '-rotate-2', 'rotate-2', 'rotate-2', '-rotate-2']
-
-  return (
-    <div className="mt-16 sm:mt-20">
-      <div className="-my-4 flex justify-center gap-5 overflow-hidden py-4 sm:gap-8">
-        {[image1, image2, image3, image4, image5].map((image, imageIndex) => (
-          <div
-            key={image.src}
-            className={clsx(
-              'relative w-44 flex-none overflow-hidden rounded-xl bg-zinc-100 sm:w-72 sm:rounded-2xl dark:bg-zinc-800',
-              rotations[imageIndex % rotations.length],
-            )}
-          >
-            <div className="aspect-9/10">
-              <Image
-                src={image}
-                alt=""
-                sizes="(min-width: 640px) 18rem, 11rem"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-            </div>
-          </div>
-        ))}
-      </div>
     </div>
   )
 }
 
 export default function Home() {
   return (
-    <>
-      <Container className="mt-9">
-        <div className="max-w-2xl">
+    <Container className="mt-16 sm:mt-32">
+      <div className="grid grid-cols-1 gap-y-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-12">
+        <div className="lg:pl-20">
+          <PhotoDeck photos={photos} />
+        </div>
+        <div className="lg:order-first lg:row-span-2">
           <h1 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
-            Comunicação, sistemas e processos que funcionam juntos.
+            Sou Aleksandr Kopelevitch, o Ale Kop. Comunicar é garantir que a
+            mensagem foi entendida.
           </h1>
-          <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
-            Sou Aleksandr Kopelevitch, o Ale Kop. Há mais de 20 anos atendo
-            empresas e pessoas com planos de comunicação, integração de
-            sistemas, posicionamento e desenvolvimento de produtos. Hoje, pela
-            AKOP, ajudo empresas a transformar o que já sabem em registro,
-            processo e ação.
-          </p>
-          <div className="mt-6 flex gap-6">
-            <SocialLink
-              href={site.social.linkedin}
-              aria-label="Siga no LinkedIn"
-              icon={LinkedInIcon}
-            />
-            <SocialLink
-              href={site.social.x}
-              aria-label="Siga no X"
-              icon={XIcon}
-            />
+          <div className="mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">
+            <p>
+              Há mais de 20 anos atendo empresas e pessoas com planos de
+              comunicação entre equipes e lideranças, campanhas de SEO,
+              posicionamento e desenvolvimento de produtos.
+            </p>
+            <p>
+              Comunicar é a habilidade de deixar claro o que precisa ser
+              entendido e feito. Muitos pensam que comunicam bem, mas a
+              realidade é diferente: falar e escrever pouco, de forma objetiva,
+              é raro tanto na vida profissional quanto na pessoal. Felizmente, é
+              uma habilidade que se treina e se aperfeiçoa.
+            </p>
+            <p>
+              No mesmo período, integrei sistemas em empresas de todos os
+              tamanhos, com Digibee, SAP, filas e bancos de dados, e vendi e
+              escrevi muitas propostas. Por isso entendo o negócio antes de
+              entender a tecnologia.
+            </p>
+            <p>
+              Hoje, pela AKOP, junto as duas coisas. Conversas no WhatsApp,
+              planilhas, pastas no Drive e o que está na cabeça das pessoas
+              viram registro, processo e ação, sem trocar os sistemas que a
+              empresa já usa. A regra vem antes da IA: a automação faz só o que
+              foi combinado, com confirmação e registro de tudo.
+            </p>
           </div>
         </div>
-      </Container>
-      <Photos />
-      <Container className="mt-24 md:mt-28">
-        <div className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-none lg:grid-cols-2">
-          <div className="flex flex-col gap-16">
-            {services.map((service) => (
-              <Service key={service.eyebrow} service={service} />
-            ))}
-          </div>
-          <div className="space-y-10 lg:pl-16 xl:pl-24">
-            <Contact />
-            <Clients />
-          </div>
+        <div className="space-y-16 lg:pl-20">
+          <ul role="list">
+            <SocialLink href={site.social.linkedin} icon={LinkedInIcon}>
+              Siga no LinkedIn
+            </SocialLink>
+            <SocialLink href={site.social.x} icon={XIcon} className="mt-4">
+              Siga no X
+            </SocialLink>
+            <SocialLink
+              href={`mailto:${site.email}`}
+              icon={MailIcon}
+              className="mt-8 border-t border-zinc-100 pt-8 dark:border-zinc-700/40"
+            >
+              {site.email}
+            </SocialLink>
+          </ul>
+          <Clients />
         </div>
-      </Container>
-    </>
+      </div>
+    </Container>
   )
 }
