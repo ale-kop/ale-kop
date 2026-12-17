@@ -16,7 +16,7 @@ Personal site of Aleksandr Kopelevitch (Ale Kop). Fully static: `npm run build` 
 - Do **NOT** commit `out/`, `.next/` or `.env*` (except `.env.example`).
 - Keep edits inside the repo root unless approved.
 - Nothing that needs a server: no `route.ts` handlers, `headers()`/`cookies()`, server actions, ISR or middleware. They break `output: 'export'`.
-- Images come from `~/projects/akop/public/img`. Convert before adding: JPEG, at most ~1000px on the long side (`sips -Z 1000 -s format jpeg -s formatOptions 82 in.png --out out.jpg`).
+- Images come from `~/projects/akop/public/img` (or pasted by the user). Convert to WebP before adding, sized for how they are shown: deck photos 720px wide (`cwebp -q 72 -m 6 -sharp_yuv -resize 720 0 -metadata none in.png -o image-N.webp`), logos `cwebp -q 90 -alpha_q 100 -m 6`, avatar 96x96. `pngquant` on this Mac is an Intel binary and does not run.
 
 ## How to work
 1. **Plan first** for new pages, dependency changes or leaving the Spotlight look.
@@ -44,16 +44,17 @@ npx prettier --write src
 - **Other folders on the droplet are not this site:** `/var/www/akop.com.br/public_html` is akop.com.br, the AKOP Laravel app (repo `ale-kop/akop`, deployed with its own `Envoy.blade.php`, Supervisor workers `akop:*` that must keep running). Never touch it from this repo.
 - **Publish content** (no nginx reload needed): `npm run deploy` (`deploy/deploy.sh`). It refuses unless you are on `main` with a clean tree equal to `origin/main`, runs lint, `tsc --noEmit` and the build, rsyncs `out/` to `/var/www/alekop.com/public_html/` with `--delete`, hands the files to www-data and checks the live URLs below. `npm run deploy -- --dry-run` stops before publishing and lists what rsync would change. Keep the script and this section in sync.
 - **Change nginx:** edit `deploy/nginx-alekop.conf`, copy it to the server, run `nginx -t` and reload only if it passes; restore the previous file otherwise. Previous configs are backed up in `/root/nginx-backup/` on the droplet.
-- **After any deploy, verify** (the script does it): `/` and `/robots.txt` must return 200, and an unknown URL must return 404. When adding a page, add it to `PAGES` in `deploy/deploy.sh`.
+- **After any deploy, verify** (the script does it): `/`, `/robots.txt`, `/sitemap.xml` and `/opengraph-image.jpg` must return 200, and an unknown URL must return 404. When adding a page, add it to `PAGES` in `deploy/deploy.sh`.
 - Deploying and changing the server are outward-facing: do them only when the user asks.
 - **Repo history:** `ale-kop/ale-kop` `main` was force-replaced on 2026-12-16 by this site; the old Laravel history lives in `ale-kop/akop` (local `~/projects/akop`, now the AKOP company site).
 
 ## Structure
 - `src/lib/site.ts` — single source for name, e-mail, social links and the client list. Pages read from here; never hardcode the e-mail or social URLs elsewhere.
 - `src/app/page.tsx` — the only page (since 2026-12-17 `/sobre`, `/projetos` and `/clientes` were merged into it): bio text, photo deck (`PhotoDeck`), social links + e-mail and the "Alguns clientes e projetos" card, which lists every entry of `clients` in `site.ts` (add entries there).
-- `src/components/` — Spotlight components (`Container`, `Card`, `Button`, `SimpleLayout`, `Header`, `Footer`, `SocialIcons`) plus `PhotoDeck` (client component: stacked photos, click sends the top one to the back). There is no nav menu: `Header.tsx` holds only the avatar and the theme toggle and `Footer.tsx` shows the social links. If a page is ever added, a nav has to come back.
-- `src/images/` — `avatar.jpg` (round photo at the top left of the header, not fixed), `photos/image-*.jpg` (photo deck: only pictures of the work, no people's faces), `logos/` (clients and AKOP).
-- `src/app/icon.png` — favicon.
+- `src/components/` — Spotlight components (`Container`, `Card`, `Button`, `SimpleLayout`, `Header`, `Footer`, `SocialIcons`) plus `PhotoDeck` (client component: stacked photos, click sends the top one to the back). There is no nav menu: `Header.tsx` holds only the centered avatar and the theme toggle on the right and `Footer.tsx` shows the social links. If a page is ever added, a nav has to come back.
+- `src/images/` — `avatar.webp` (round photo centered in the header, not fixed), `photos/image-*.webp` (photo deck: only pictures of the work, no people's faces), `logos/` (clients and AKOP).
+- `src/app/icon.jpg` — favicon. `src/app/opengraph-image.jpg` (+ `.alt.txt`) — 1200x630 share card, also the `image` of the Person JSON-LD in `page.tsx`. `src/app/sitemap.ts` — sitemap.xml (also listed in `public/robots.txt`).
+- SEO lives in `layout.tsx` `metadata` (canonical, Open Graph, Twitter) and the JSON-LD in `page.tsx`: keep them in step with `site.ts` when name or links change.
 - `deploy/nginx-alekop.conf` — the live nginx config for alekop.com (static only, see Production).
 - `deploy/deploy.sh` — `npm run deploy` (see Production).
 

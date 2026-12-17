@@ -1,13 +1,13 @@
 import { type ImageProps } from 'next/image'
 
-import logoApta from '@/images/logos/logo-apta.png'
-import logoArysta from '@/images/logos/logo-arysta.png'
-import logoCapital from '@/images/logos/logo-capital-consultoria.png'
-import logoFundepag from '@/images/logos/logo-fundepag.png'
-import logoIac from '@/images/logos/logo-iac.png'
-import logoLider from '@/images/logos/logo-lider-leiloes.png'
-import logoMossebo from '@/images/logos/logo-mossebo.png'
-import logoTdg from '@/images/logos/logo-tdg.png'
+import logoApta from '@/images/logos/logo-apta.webp'
+import logoArysta from '@/images/logos/logo-arysta.webp'
+import logoCapital from '@/images/logos/logo-capital-consultoria.webp'
+import logoFundepag from '@/images/logos/logo-fundepag.webp'
+import logoIac from '@/images/logos/logo-iac.webp'
+import logoLider from '@/images/logos/logo-lider-leiloes.webp'
+import logoMossebo from '@/images/logos/logo-mossebo.webp'
+import logoTdg from '@/images/logos/logo-tdg.webp'
 
 export const site = {
   name: 'Aleksandr Kopelevitch',
