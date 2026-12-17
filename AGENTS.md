@@ -22,7 +22,7 @@ Personal site of Aleksandr Kopelevitch (Ale Kop). Fully static: `npm run build` 
 1. **Plan first** for new pages, dependency changes or leaving the Spotlight look.
 2. **Before committing:** `npm run lint`, `npx tsc --noEmit` and `npm run build` must pass.
 3. **Visual check:** `python3 -m http.server 4321 --directory out` and open the changed pages in light and dark mode, desktop and mobile.
-4. **Git:** branch → `merge --no-ff` into `main` → push. Conventional commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`). Deploy is done by the user.
+4. **Git:** branch → `merge --no-ff` into `main` → push. Conventional commits (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`). Deploy only when the user asks (see Production).
 5. **Unconfirmed facts** about the user (dates, roles, client descriptions, links) must not be invented. Mark them with a `// PLACEHOLDER` comment and list them for the user.
 
 ## Language
@@ -38,6 +38,23 @@ npm run lint
 npx prettier --write src
 ```
 
+## Production (alekop.com) — read before deploying
+- **Droplet:** SSH host `akop` (root). Shared with other sites (akop.com.br, akop.pro, isol, leo-madeiras): touch only alekop.com files.
+- **Hybrid nginx:** `/etc/nginx/sites-available/alekop.com` is a copy of `deploy/nginx-alekop.conf`. This static site (`/var/www/alekop.com/site`) answers first; every URL it does not have falls through (`@laravel`) to the **old Laravel app** in `/var/www/alekop.com/public_html`.
+- **The old Laravel is still live and needed:** it serves the blog posts (they get search traffic), newsletter links, `/contato`, offers, `robots.txt` and `favicon.ico`. Its Supervisor workers (`alekop:laravel-horizon`, `alekop:laravel-newsletter`) must keep running. Never stop them, never delete or overwrite `public_html`, never `rsync --delete` into it.
+- **Route collisions:** a static page wins over a Laravel route with the same path. Before adding a page, check the URL is not an existing post (`curl -s -o /dev/null -w "%{http_code}" https://alekop.com/<slug>` must not be 200).
+- **Publish content** (no nginx reload needed):
+  ```bash
+  npm run build
+  rsync -az --delete out/ akop:/var/www/alekop.com/site/
+  ssh akop 'chown -R www-data:www-data /var/www/alekop.com/site'
+  ```
+- **Change nginx:** edit `deploy/nginx-alekop.conf`, copy it to the server, run `nginx -t` and reload only if it passes; restore the previous file otherwise. Previous Laravel-only config is backed up in `/root/nginx-backup/` on the droplet.
+- **After any deploy, verify both sides:** `/`, `/sobre/`, `/projetos/`, `/clientes/` (new site) and an old post such as `/modelo-recibo-pagamento` (Laravel) must return 200.
+- **Do not run `envoy run deploy`** for this repo: the `Envoy.blade.php` in `~/projects/akop` deploys the old Laravel app.
+- Deploying and changing the server are outward-facing: do them only when the user asks.
+- **Repo history:** `ale-kop/ale-kop` `main` was force-replaced on 2026-12-16 by this site; the old Laravel history lives in `ale-kop/akop` (local `~/projects/akop`, now the AKOP company site).
+
 ## Structure
 - `src/lib/site.ts` — single source for name, e-mail, social links and the client list. Pages read from here; never hardcode the e-mail or social URLs elsewhere.
 - `src/app/page.tsx` — home: hero + social links, photo strip (`Photos`), service cards (`Card`), contact card and client card.
@@ -45,7 +62,7 @@ npx prettier --write src
 - `src/components/` — Spotlight components (`Container`, `Card`, `Button`, `SimpleLayout`, `Header`, `Footer`, `SocialIcons`). The nav lives in both `Header.tsx` (mobile + desktop) and `Footer.tsx`: update all three lists when adding a page.
 - `src/images/` — `avatar.jpg` (header), `portrait.jpg` (Sobre), `photos/image-1..5.jpg` (home strip), `logos/` (clients and AKOP).
 - `src/app/icon.png` — favicon.
-- `deploy/nginx-alekop.conf` — example server block.
+- `deploy/nginx-alekop.conf` — the live nginx config for alekop.com (hybrid, see Production).
 
 ## Frontend rules
 - **Follow Spotlight.** Reuse its components and class patterns (zinc palette, `teal-500` accents, `rounded-2xl` bordered panels, `text-4xl sm:text-5xl` page titles). Don't add a UI library or a second accent color.
