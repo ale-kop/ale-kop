@@ -70,15 +70,15 @@ function ThemeToggle() {
 
 export function Header() {
   return (
-    <header className="relative z-50 h-19 flex-none pt-6">
+    <header className="relative z-50 h-21 flex-none pt-6">
       <Container>
         <div className="relative flex items-center justify-center">
-          <div className="flex h-13 w-13 items-center justify-center rounded-full bg-white/90 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:ring-white/10">
+          <div className="flex h-15 w-15 items-center justify-center rounded-full bg-white/90 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:ring-white/10">
             <Image
               src={avatarImage}
               alt="Aleksandr Kopelevitch"
-              sizes="3rem"
-              className="h-12 w-12 rounded-full bg-zinc-100 object-cover dark:bg-zinc-800"
+              sizes="3.5rem"
+              className="h-14 w-14 rounded-full bg-zinc-100 object-cover dark:bg-zinc-800"
               priority
             />
           </div>
