@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     default: 'Ale Kop · IA, Comunicação e Integração',
   },
   description:
-    'Sou Aleksandr Kopelevitch (Ale Kop). Atendo empresas usando IA para deixar a tecnologia mais acessível no seu dia-a-dia.',
+    'Sou Aleksandr Kopelevitch (Ale Kop). Atendo empresas usando IA para deixar a tecnologia mais acessível no seu dia a dia. Também gosto de comportamento humano e comunicação.',
   alternates: { canonical: '/' },
   authors: [{ name: 'Aleksandr Kopelevitch', url: '/' }],
   openGraph: {
