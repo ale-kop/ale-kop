@@ -16,7 +16,7 @@ Personal site of Aleksandr Kopelevitch (Ale Kop). Fully static: `npm run build` 
 - Do **NOT** commit `out/`, `.next/` or `.env*` (except `.env.example`).
 - Keep edits inside the repo root unless approved.
 - Nothing that needs a server: no `route.ts` handlers, `headers()`/`cookies()`, server actions, ISR or middleware. They break `output: 'export'`.
-- Images come from `~/projects/akop/public/img` (or pasted by the user). Convert to WebP before adding, sized for how they are shown: deck photos 720px wide (`cwebp -q 72 -m 6 -sharp_yuv -resize 720 0 -metadata none in.png -o image-N.webp`), logos `cwebp -q 90 -alpha_q 100 -m 6`, avatar 96x96. `pngquant` on this Mac is an Intel binary and does not run.
+- Images come from `~/projects/akop/public/img` (or pasted by the user). Convert to WebP before adding, sized for how they are shown: deck photos 720px wide (`cwebp -q 72 -m 6 -sharp_yuv -resize 720 0 -metadata none in.png -o image-N.webp`), logos `cwebp -q 90 -alpha_q 100 -m 6`, avatar 128x128. `pngquant` on this Mac is an Intel binary and does not run.
 
 ## How to work
 1. **Plan first** for new pages, dependency changes or leaving the Spotlight look.
