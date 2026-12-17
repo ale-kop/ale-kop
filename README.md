@@ -20,10 +20,8 @@ Conteúdo:
 
 ## Build e publicação no droplet (nginx)
 
-O alekop.com roda em **modo híbrido**: o nginx serve primeiro este site estático
-(`/var/www/alekop.com/public_html`) e manda toda URL que não existir nele para o Laravel
-do AKOP (`/var/www/akop/public_html`, repositório `ale-kop/akop`), que continua atendendo
-os posts do blog, a newsletter e as ofertas. Config em `deploy/nginx-alekop.conf`, instalada em
+O alekop.com serve **só este site estático**, em `/var/www/alekop.com/public_html`. Não há
+PHP nem fallback: URL que não estiver no export responde 404 (`404.html`). Config em `deploy/nginx-alekop.conf`, instalada em
 `/etc/nginx/sites-available/alekop.com` (host SSH `akop`).
 
 Publicar uma nova versão:
@@ -41,6 +39,6 @@ scp deploy/nginx-alekop.conf akop:/etc/nginx/sites-available/alekop.com
 ssh akop 'nginx -t && systemctl reload nginx'
 ```
 
-Cópia da config anterior (só Laravel): `/root/nginx-backup/` no droplet.
+Cópias das configs anteriores: `/root/nginx-backup/` no droplet.
 
-O Laravel tem deploy próprio (`envoy run deploy` em `~/projects/akop`); não rode a partir deste repositório.
+O Laravel do AKOP (`/var/www/akop/public_html`) e o akop.com.br (`/var/www/akop.com.br/public_html`) são outros projetos, com deploy próprio.
