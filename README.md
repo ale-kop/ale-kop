@@ -41,4 +41,4 @@ ssh akop 'nginx -t && systemctl reload nginx'
 
 Cópias das configs anteriores: `/root/nginx-backup/` no droplet.
 
-O Laravel do AKOP (`/var/www/akop/public_html`) e o akop.com.br (`/var/www/akop.com.br/public_html`) são outros projetos, com deploy próprio.
+O akop.com.br (`/var/www/akop.com.br/public_html`, Laravel do repositório `ale-kop/akop`) é outro projeto, com deploy próprio.
