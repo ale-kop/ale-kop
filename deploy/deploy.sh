@@ -63,10 +63,16 @@ rsync -az --delete out/ "$HOST:$DEST/"
 ssh "$HOST" "chown -R www-data:www-data $DEST"
 
 echo "==> Conferindo o site no ar"
+# O curl do sistema primeiro: um curl de outro gerenciador no PATH pode não rodar
+# nesta arquitetura (o do MacPorts era x86_64 num Mac arm64: "Bad CPU type").
+CURL=/usr/bin/curl
+[ -x "$CURL" ] || CURL=curl
 errors=0
 check() {
   local path=$1 expected=$2 code
-  code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$path")
+  # Se o curl falhar, conta como verificação com problema (000) em vez de
+  # derrubar o script pelo set -e.
+  code=$("$CURL" -s -o /dev/null -w '%{http_code}' "$SITE$path") || code=000
   if [ "$code" = "$expected" ]; then
     echo "    $code $path"
   else
