@@ -144,7 +144,9 @@ const personJsonLd = {
     url: 'https://akop.com.br',
   },
   knowsAbout: [
+    'Inteligência artificial',
     'Comunicação',
+    'Comportamento humano',
     'Integração de sistemas',
     'Processos',
     'SEO',
