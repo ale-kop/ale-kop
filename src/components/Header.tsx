@@ -1,9 +1,11 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import { useTheme } from 'next-themes'
 
 import { Container } from '@/components/Container'
+import avatarImage from '@/images/avatar.jpg'
 
 function SunIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -70,7 +72,16 @@ export function Header() {
   return (
     <header className="relative z-50 h-16 flex-none pt-6">
       <Container>
-        <div className="flex justify-end">
+        <div className="flex items-center justify-between">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:ring-white/10">
+            <Image
+              src={avatarImage}
+              alt="Aleksandr Kopelevitch"
+              sizes="2.5rem"
+              className="h-10 w-10 rounded-full bg-zinc-100 object-cover dark:bg-zinc-800"
+              priority
+            />
+          </div>
           <ThemeToggle />
         </div>
       </Container>

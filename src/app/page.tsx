@@ -7,18 +7,12 @@ import { PhotoDeck } from '@/components/PhotoDeck'
 import { LinkedInIcon, XIcon } from '@/components/SocialIcons'
 import image1 from '@/images/photos/image-1.jpg'
 import image2 from '@/images/photos/image-2.jpg'
-import image3 from '@/images/photos/image-3.jpg'
-import image4 from '@/images/photos/image-4.jpg'
 import image5 from '@/images/photos/image-5.jpg'
-import portraitImage from '@/images/portrait.jpg'
 import { type Client, clients, site } from '@/lib/site'
 
 const photos = [
-  { src: portraitImage, alt: 'Aleksandr Kopelevitch' },
   { src: image1, alt: '' },
   { src: image2, alt: '' },
-  { src: image3, alt: '' },
-  { src: image4, alt: '' },
   { src: image5, alt: '' },
 ]
 

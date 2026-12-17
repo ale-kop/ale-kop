@@ -51,8 +51,8 @@ npx prettier --write src
 ## Structure
 - `src/lib/site.ts` — single source for name, e-mail, social links and the client list. Pages read from here; never hardcode the e-mail or social URLs elsewhere.
 - `src/app/page.tsx` — the only page (since 2026-12-17 `/sobre`, `/projetos` and `/clientes` were merged into it): bio text, photo deck (`PhotoDeck`), social links + e-mail and the "Alguns clientes e projetos" card, which lists every entry of `clients` in `site.ts` (add entries there).
-- `src/components/` — Spotlight components (`Container`, `Card`, `Button`, `SimpleLayout`, `Header`, `Footer`, `SocialIcons`) plus `PhotoDeck` (client component: stacked photos, click sends the top one to the back). There is no nav menu: `Header.tsx` holds only the theme toggle and `Footer.tsx` shows the social links. If a page is ever added, a nav has to come back.
-- `src/images/` — `portrait.jpg` (top card of the deck), `photos/image-1..5.jpg` (rest of the deck), `logos/` (clients and AKOP).
+- `src/components/` — Spotlight components (`Container`, `Card`, `Button`, `SimpleLayout`, `Header`, `Footer`, `SocialIcons`) plus `PhotoDeck` (client component: stacked photos, click sends the top one to the back). There is no nav menu: `Header.tsx` holds only the avatar and the theme toggle and `Footer.tsx` shows the social links. If a page is ever added, a nav has to come back.
+- `src/images/` — `avatar.jpg` (round photo at the top left of the header, not fixed), `photos/image-*.jpg` (photo deck: only pictures of the work, no people's faces), `logos/` (clients and AKOP).
 - `src/app/icon.png` — favicon.
 - `deploy/nginx-alekop.conf` — the live nginx config for alekop.com (static only, see Production).
 - `deploy/deploy.sh` — `npm run deploy` (see Production).
