@@ -14,8 +14,8 @@ npm run dev        # http://localhost:3000
 Conteúdo:
 
 - `src/lib/site.ts` — e-mail, redes sociais e lista de clientes
-- `src/app/page.tsx` — página inicial (serviços, contato, clientes)
-- `src/app/sobre`, `src/app/projetos`, `src/app/clientes` — demais páginas
+- `src/app/page.tsx` — a única página do site (apresentação, fotos, redes sociais, clientes e projetos)
+- `src/components/PhotoDeck.tsx` — baralho de fotos (clique passa a foto de cima para o fim)
 - `src/images` — fotos e logos
 
 ## Build e publicação no droplet (nginx)

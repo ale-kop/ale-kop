@@ -14,7 +14,7 @@ export const site = {
   shortName: 'Ale Kop',
   email: 'contato@alekop.com',
   social: {
-    x: 'https://x.com/alekop',
+    x: 'https://x.com/alekopcom',
     linkedin: 'https://linkedin.com/in/alekop',
   },
 }
