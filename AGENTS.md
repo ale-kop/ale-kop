@@ -40,18 +40,18 @@ npx prettier --write src
 
 ## Production (alekop.com) — read before deploying
 - **Droplet:** SSH host `akop` (root). Shared with other sites (akop.com.br, akop.pro, isol, leo-madeiras): touch only alekop.com files.
-- **Hybrid nginx:** `/etc/nginx/sites-available/alekop.com` is a copy of `deploy/nginx-alekop.conf`. This static site (`/var/www/alekop.com/site`) answers first; every URL it does not have falls through (`@laravel`) to the **old Laravel app** in `/var/www/alekop.com/public_html`.
-- **The old Laravel is still live and needed:** it serves the blog posts (they get search traffic), newsletter links, `/contato`, offers, `robots.txt` and `favicon.ico`. Its Supervisor workers (`alekop:laravel-horizon`, `alekop:laravel-newsletter`) must keep running. Never stop them, never delete or overwrite `public_html`, never `rsync --delete` into it.
+- **Hybrid nginx:** `/etc/nginx/sites-available/alekop.com` is a copy of `deploy/nginx-alekop.conf`. This static site (`/var/www/alekop.com/public_html`) answers first; every URL it does not have falls through (`@laravel`) to the **AKOP Laravel app** in `/var/www/akop/public_html` (repo `ale-kop/akop`, same `.env` and database as the old alekop.com app). Since 2026-12-17 `/var/www/alekop.com/public_html` holds only this static export; the old Laravel copy there was removed (archive in `/root/backup/` on the droplet).
+- **The Laravel fallback is live and needed:** it serves the blog posts (they get search traffic), newsletter links, `/contato`, offers, `robots.txt` and `favicon.ico`. Its Supervisor workers (`alekop:laravel-horizon`, `alekop:laravel-newsletter`, running from `/var/www/akop/public_html`) must keep running. Never stop them and never touch `/var/www/akop` from this repo.
 - **Route collisions:** a static page wins over a Laravel route with the same path. Before adding a page, check the URL is not an existing post (`curl -s -o /dev/null -w "%{http_code}" https://alekop.com/<slug>` must not be 200).
 - **Publish content** (no nginx reload needed):
   ```bash
   npm run build
-  rsync -az --delete out/ akop:/var/www/alekop.com/site/
-  ssh akop 'chown -R www-data:www-data /var/www/alekop.com/site'
+  rsync -az --delete out/ akop:/var/www/alekop.com/public_html/
+  ssh akop 'chown -R www-data:www-data /var/www/alekop.com/public_html'
   ```
-- **Change nginx:** edit `deploy/nginx-alekop.conf`, copy it to the server, run `nginx -t` and reload only if it passes; restore the previous file otherwise. Previous Laravel-only config is backed up in `/root/nginx-backup/` on the droplet.
+- **Change nginx:** edit `deploy/nginx-alekop.conf`, copy it to the server, run `nginx -t` and reload only if it passes; restore the previous file otherwise. Previous configs are backed up in `/root/nginx-backup/` on the droplet.
 - **After any deploy, verify both sides:** `/`, `/sobre/`, `/projetos/`, `/clientes/` (new site) and an old post such as `/modelo-recibo-pagamento` (Laravel) must return 200.
-- **Do not run `envoy run deploy`** for this repo: the `Envoy.blade.php` in `~/projects/akop` deploys the old Laravel app.
+- **Do not run `envoy run deploy`** for this repo: the `Envoy.blade.php` in `~/projects/akop` deploys the Laravel app to `/var/www/akop/public_html`.
 - Deploying and changing the server are outward-facing: do them only when the user asks.
 - **Repo history:** `ale-kop/ale-kop` `main` was force-replaced on 2026-12-16 by this site; the old Laravel history lives in `ale-kop/akop` (local `~/projects/akop`, now the AKOP company site).
 
