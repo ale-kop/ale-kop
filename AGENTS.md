@@ -41,7 +41,7 @@ npx prettier --write src
 ## Production (alekop.com) — read before deploying
 - **Droplet:** SSH host `akop` (root). Shared with other sites (akop.com.br, akop.pro, isol, leo-madeiras): touch only alekop.com files.
 - **Static only:** `/etc/nginx/sites-available/alekop.com` is a copy of `deploy/nginx-alekop.conf` and serves only this export from `/var/www/alekop.com/public_html`. No PHP, no fallback: any URL not in `out/` returns 404 (`404.html`). Since 2026-12-17 the old Laravel posts, `/contato` and newsletter links no longer exist on alekop.com (the old app is archived in `/root/backup/` on the droplet). `robots.txt` comes from `public/robots.txt`.
-- **Other folders on the droplet are not this site:** `/var/www/akop.com.br/public_html` is akop.com.br, the AKOP Laravel app (repo `ale-kop/akop`, deployed with its own `Envoy.blade.php`, Supervisor workers `alekop:*` that must keep running). Never touch it from this repo.
+- **Other folders on the droplet are not this site:** `/var/www/akop.com.br/public_html` is akop.com.br, the AKOP Laravel app (repo `ale-kop/akop`, deployed with its own `Envoy.blade.php`, Supervisor workers `akop:*` that must keep running). Never touch it from this repo.
 - **Publish content** (no nginx reload needed):
   ```bash
   npm run build
