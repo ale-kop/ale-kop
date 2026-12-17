@@ -20,10 +20,27 @@ Conteúdo:
 
 ## Build e publicação no droplet (nginx)
 
+O alekop.com roda em **modo híbrido**: o nginx serve primeiro este site estático
+(`/var/www/alekop.com/site`) e manda toda URL que não existir nele para o Laravel antigo
+(`/var/www/alekop.com/public_html`), que continua atendendo os posts do blog, a newsletter
+e as ofertas. Config em `deploy/nginx-alekop.conf`, instalada em
+`/etc/nginx/sites-available/alekop.com` (host SSH `akop`).
+
+Publicar uma nova versão:
+
 ```bash
-npm run build      # gera o site estático em ./out
-rsync -avz --delete out/ usuario@SEU_DROPLET:/var/www/alekop.com/public_html/
+npm run build
+rsync -az --delete out/ akop:/var/www/alekop.com/site/   # pasta própria; nunca no public_html (app Laravel)
+ssh akop 'chown -R www-data:www-data /var/www/alekop.com/site'
 ```
 
-Exemplo de server block em `deploy/nginx-alekop.conf`. Depois de instalar:
-`sudo nginx -t && sudo systemctl reload nginx`.
+Não precisa recarregar o nginx para publicar conteúdo. Só se mudar a config:
+
+```bash
+scp deploy/nginx-alekop.conf akop:/etc/nginx/sites-available/alekop.com
+ssh akop 'nginx -t && systemctl reload nginx'
+```
+
+Cópia da config anterior (só Laravel): `/root/nginx-backup/` no droplet.
+
+Não rode `envoy run deploy` a partir deste repositório: ele é do Laravel antigo.
