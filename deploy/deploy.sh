@@ -49,7 +49,11 @@ npm run --silent build >/dev/null
 
 if [ "$DRY_RUN" = 1 ]; then
   echo "==> Simulação: o que o rsync mudaria em $HOST:$DEST"
-  rsync -az --delete --dry-run --itemize-changes out/ "$HOST:$DEST/"
+  # Compara pelo conteúdo (-c): todo build muda a data dos arquivos, e sem isso a
+  # lista traria todos. Mostra só o que é novo (+), tem conteúdo ou tamanho
+  # diferente (c, s) ou seria apagado.
+  rsync -azc --delete --dry-run --itemize-changes out/ "$HOST:$DEST/" \
+    | grep -E '^(\*deleting|[<c][fd](\+|c|.s))' || echo "    nenhum arquivo mudaria"
   echo "==> Nada foi publicado (--dry-run)."
   exit 0
 fi
