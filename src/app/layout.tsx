@@ -11,8 +11,7 @@ export const metadata: Metadata = {
   ),
   title: {
     template: '%s - Ale Kop',
-    default:
-      'Aleksandr Kopelevitch (Ale Kop) - Comunicação, sistemas e processos',
+    default: 'Ale Kop (Aleksandr Kopelevitch) · Comunicação e sistemas',
   },
   description:
     'Sou Aleksandr Kopelevitch, o Ale Kop. Há mais de 20 anos atendo empresas e pessoas com comunicação, integração de sistemas, posicionamento e produtos.',
