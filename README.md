@@ -24,7 +24,17 @@ O alekop.com serve **só este site estático**, em `/var/www/alekop.com/public_h
 PHP nem fallback: URL que não estiver no export responde 404 (`404.html`). Config em `deploy/nginx-alekop.conf`, instalada em
 `/etc/nginx/sites-available/alekop.com` (host SSH `akop`).
 
-Publicar uma nova versão:
+Publicar uma nova versão, da `main` já com push:
+
+```bash
+npm run deploy               # publica
+npm run deploy -- --dry-run  # só mostra o que mudaria no servidor
+```
+
+O script (`deploy/deploy.sh`) confere que você está na `main`, sem alterações e igual ao
+`origin/main`; roda lint, checagem de tipos e build; envia `out/` com `rsync --delete` para
+`/var/www/alekop.com/public_html`, entrega os arquivos ao www-data e confere o site no ar
+(páginas com 200, URL inexistente com 404). Equivale, à mão, a:
 
 ```bash
 npm run build
