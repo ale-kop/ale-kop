@@ -1,0 +1,93 @@
+@import 'tailwindcss' source(none);
+
+@source '../*.html';
+@source '../js';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.5rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.75rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 2rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl: 2rem;
+  --text-4xl--line-height: 2.5rem;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 3.5rem;
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 1;
+  --text-7xl: 4.5rem;
+  --text-7xl--line-height: 1;
+  --text-8xl: 6rem;
+  --text-8xl--line-height: 1;
+  --text-9xl: 8rem;
+  --text-9xl--line-height: 1;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+  }
+}
+
+/* Só o que se repete no HTML vira classe; o resto usa os utilitários direto. */
+@layer components {
+  /* Cliente: logo + nome e setor */
+  .client {
+    @apply flex items-center gap-4;
+  }
+
+  /* Os logos foram desenhados para fundo branco: o quadro é branco nos dois temas. */
+  .client-logo {
+    @apply flex h-10 w-20 flex-none items-center justify-center rounded-lg bg-white px-1.5 shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 dark:ring-0;
+
+    img {
+      @apply max-h-8 w-auto object-contain;
+    }
+  }
+
+  .client-name {
+    @apply text-sm font-medium text-zinc-900 dark:text-zinc-100;
+  }
+
+  .client-sector {
+    @apply text-xs text-zinc-500 dark:text-zinc-400;
+  }
+
+  /* Baralho de fotos. --r/--x: giro e deslocamento em repouso; --hr/--hx: com o
+     baralho "aberto" (hover). A ordem no HTML define a posição: a 1ª fica em cima. */
+  .deck-card {
+    @apply absolute inset-0 translate-x-(--x) rotate-(--r) overflow-hidden rounded-2xl bg-zinc-100 shadow-lg ring-1 shadow-zinc-800/10 ring-zinc-900/5 transition-[translate,rotate] duration-300 ease-out group-hover:translate-x-(--hx) group-hover:rotate-(--hr) motion-reduce:transition-none dark:bg-zinc-800 dark:shadow-black/40 dark:ring-white/10;
+
+    img {
+      @apply h-full w-full object-cover;
+    }
+
+    &:nth-child(1) { z-index: 6; --r: 3deg; --x: 0%; --hr: 4deg; --hx: 0%; }
+    &:nth-child(2) { z-index: 5; --r: -5deg; --x: -3%; --hr: -8deg; --hx: -9%; }
+    &:nth-child(3) { z-index: 4; --r: 9deg; --x: 4%; --hr: 13deg; --hx: 10%; }
+    &:nth-child(4) { z-index: 3; --r: -10deg; --x: -5%; --hr: -15deg; --hx: -14%; }
+    &:nth-child(5) { z-index: 2; --r: 13deg; --x: 6%; --hr: 19deg; --hx: 16%; }
+    &:nth-child(6) { z-index: 1; --r: -2deg; --x: 1%; --hr: -3deg; --hx: -4%; }
+
+    /* Cartas mais fundas não aparecem; com loading="lazy", a foto só é baixada
+       quando a carta sobe. */
+    &:nth-child(n + 7) { display: none; }
+
+    &.is-leaving { --r: -14deg; --x: -115%; --hr: -14deg; --hx: -115%; }
+  }
+}
