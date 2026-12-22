@@ -13,6 +13,13 @@ npm run build      # gera dist/
 npm run preview    # serve dist/ em http://localhost:4173
 ```
 
+Com o `npm run dev` rodando, o site também abre em https://alekop.test e atualiza sozinho.
+Com ele parado, esse endereço responde 502. O repasse do Valet é criado uma vez por máquina:
+
+```bash
+valet proxy alekop http://127.0.0.1:5173 --secure
+```
+
 Conteúdo:
 
 - `index.html` — a única página do site (apresentação, fotos, redes sociais, clientes e projetos)
@@ -49,11 +56,12 @@ ssh akop 'chown -R www-data:www-data /var/www/alekop.com/public_html'
 Não precisa recarregar o nginx para publicar conteúdo. Só se mudar a config:
 
 ```bash
+ssh akop 'cp -p /etc/nginx/sites-available/alekop.com /root/nginx-backup/alekop.com.$(date +%F-%H%M)'
 scp deploy/nginx-alekop.conf akop:/etc/nginx/sites-available/alekop.com
 ssh akop 'nginx -t && systemctl reload nginx'
 ```
 
-Cópias das configs anteriores: `/root/nginx-backup/` no droplet.
+O primeiro comando guarda a config atual em `/root/nginx-backup/`. Se o `nginx -t` falhar, restaure essa cópia.
 
 O certificado do alekop.com é renovado pelo certbot no modo webroot, nesta mesma pasta (`/etc/letsencrypt/renewal/alekop.com.conf`). Se o site mudar de pasta, atualize esse arquivo e confira com `certbot renew --cert-name alekop.com --dry-run`.
 

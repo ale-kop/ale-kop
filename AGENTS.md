@@ -31,18 +31,18 @@ Personal site of Aleksandr Kopelevitch (Ale Kop). Fully static: `npm run build` 
 
 ## Commands
 ```bash
-npm run dev         # http://localhost:5173
+npm run dev         # http://localhost:5173 and, through `valet proxy`, https://alekop.test
 npm run build       # writes ./dist
 npm run preview     # serves ./dist at http://localhost:4173
 ```
 
 ## Production (alekop.com) — read before deploying
-- **Droplet:** SSH host `akop` (root). Shared with other sites (akop.com.br, akop.pro, isol, leo-madeiras): touch only alekop.com files.
-- **Static only:** `/etc/nginx/sites-available/alekop.com` is a copy of `deploy/nginx-alekop.conf` and serves only this build from `/var/www/alekop.com/public_html`. No PHP, no fallback: any URL not in `dist/` returns 404 (`404.html`). Since 2026-12-17 the old Laravel posts, `/contato` and newsletter links no longer exist on alekop.com (the old app is archived in `/root/backup/` on the droplet). `robots.txt` comes from `public/robots.txt`. Certbot renews the certificate by webroot in this same folder (`/etc/letsencrypt/renewal/alekop.com.conf`): if the site ever moves, update that file and check with `certbot renew --cert-name alekop.com --dry-run`.
+- **Droplet:** SSH host `akop` (root). Shared with other sites (akop.com.br, akop.pro): touch only alekop.com files.
+- **Static only:** `/etc/nginx/sites-available/alekop.com` is a copy of `deploy/nginx-alekop.conf` and serves only this build from `/var/www/alekop.com/public_html`. No PHP, no fallback: any URL not in `dist/` returns 404 (`404.html`). Since 2026-12-17 the old Laravel posts, `/contato` and newsletter links no longer exist on alekop.com. `robots.txt` comes from `public/robots.txt`. Certbot renews the certificate by webroot in this same folder (`/etc/letsencrypt/renewal/alekop.com.conf`): if the site ever moves, update that file and check with `certbot renew --cert-name alekop.com --dry-run`.
 - **Other folders on the droplet are not this site:** `/var/www/akop.com.br/public_html` is akop.com.br, the AKOP Laravel app (repo `ale-kop/akop`, deployed with its own `Envoy.blade.php`, Supervisor workers `akop:*` that must keep running). Never touch it from this repo.
 - **Publish content** (no nginx reload needed): `npm run deploy` (`deploy/deploy.sh`). It refuses unless you are on `main` with a clean tree equal to `origin/main`, runs the build, rsyncs `dist/` to `/var/www/alekop.com/public_html/` with `--delete`, hands the files to www-data and checks the live URLs below. `npm run deploy -- --dry-run` stops before publishing and lists what rsync would change. Keep the script and this section in sync.
 - **One host:** `www.alekop.com` and plain http answer 301 to `https://alekop.com` (nginx since 2026-12-17); the certificate covers both names.
-- **Change nginx:** edit `deploy/nginx-alekop.conf`, copy it to the server, run `nginx -t` and reload only if it passes; restore the previous file otherwise. Previous configs are backed up in `/root/nginx-backup/` on the droplet.
+- **Change nginx:** edit `deploy/nginx-alekop.conf`, back up the live file to `/root/nginx-backup/` on the droplet, copy the new one to the server, run `nginx -t` and reload only if it passes; restore the backup otherwise.
 - **After any deploy, verify** (the script does it): `/`, `/robots.txt`, `/sitemap.xml` and `/opengraph-image.jpg` must return 200, and an unknown URL must return 404. When adding a page, add it to `rolldownOptions.input` in `vite.config.js`, `PAGES` in `deploy/deploy.sh` and `public/sitemap.xml`.
 - Deploying and changing the server are outward-facing: do them only when the user asks.
 - **Repo history:** `ale-kop/ale-kop` `main` was force-replaced on 2026-12-16 by this site; the old Laravel history lives in `ale-kop/akop` (local `~/projects/akop`, now the AKOP company site).
