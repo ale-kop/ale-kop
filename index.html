@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full antialiased">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ale Kop · IA, Comunicação e Integração</title>
+    <meta name="description" content="Sou Aleksandr Kopelevitch (Ale Kop). Atendo empresas usando IA para deixar a tecnologia mais acessível no seu dia a dia. Também gosto de comportamento humano e comunicação." />
+    <meta name="author" content="Aleksandr Kopelevitch" />
+    <link rel="canonical" href="https://alekop.com/" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Ale Kop" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://alekop.com/" />
+    <meta property="og:title" content="Ale Kop · IA, Comunicação e Integração" />
+    <meta property="og:description" content="Sou Aleksandr Kopelevitch (Ale Kop). Atendo empresas usando IA para deixar a tecnologia mais acessível no seu dia a dia. Também gosto de comportamento humano e comunicação." />
+    <meta property="og:image" content="https://alekop.com/opengraph-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aleksandr Kopelevitch, o Ale Kop: IA, comunicação e integração" />
+    <meta property="profile:first_name" content="Aleksandr" />
+    <meta property="profile:last_name" content="Kopelevitch" />
+    <!-- O X lê título, descrição e imagem das tags og: acima. -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@alekopcom" />
+
+    <!-- Dados estruturados (schema.org) para o Google entender quem é a pessoa. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Aleksandr Kopelevitch",
+        "alternateName": "Ale Kop",
+        "url": "https://alekop.com/",
+        "image": "https://alekop.com/opengraph-image.jpg",
+        "email": "mailto:contato@alekop.com",
+        "sameAs": ["https://linkedin.com/in/alekop", "https://x.com/alekopcom"],
+        "worksFor": { "@type": "Organization", "name": "AKOP", "url": "https://akop.com.br" },
+        "knowsAbout": [
+          "Inteligência artificial",
+          "Comunicação",
+          "Comportamento humano",
+          "Integração de sistemas",
+          "Processos",
+          "SEO",
+          "Posicionamento"
+        ]
+      }
+    </script>
+
+    <link rel="icon" href="/img/icon.jpg" sizes="192x192" type="image/jpeg" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script type="module" src="/js/main.js"></script>
+
+    <!-- Aplica o tema salvo antes da primeira pintura, para a página não piscar.
+         O botão e as mudanças de tema ficam em js/theme.js. -->
+    <script>
+      ;(() => {
+        let theme
+        try {
+          theme = localStorage.getItem('theme')
+        } catch {}
+        const dark =
+          theme === 'dark' ||
+          (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.toggle('dark', dark)
+      })()
+    </script>
+  </head>
+  <body class="flex h-full bg-zinc-50 dark:bg-black">
+    <div class="flex w-full">
+      <!-- Coluna de fundo -->
+      <div class="fixed inset-0 flex justify-center sm:px-8">
+        <div class="flex w-full max-w-7xl lg:px-8">
+          <div class="w-full bg-white ring-1 ring-zinc-100 dark:bg-zinc-900 dark:ring-zinc-300/20"></div>
+        </div>
+      </div>
+
+      <div class="relative flex w-full flex-col">
+        <header class="relative z-50 h-21 flex-none pt-6">
+          <div class="sm:px-8">
+            <div class="mx-auto w-full max-w-7xl lg:px-8">
+              <div class="relative px-4 sm:px-8 lg:px-12">
+                <div class="mx-auto max-w-2xl lg:max-w-5xl">
+                  <div class="relative flex items-center justify-center">
+                    <div class="flex h-15 w-15 items-center justify-center rounded-full bg-white/90 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:ring-white/10">
+                      <img src="/img/avatar.webp" alt="Aleksandr Kopelevitch" width="128" height="128" class="h-14 w-14 rounded-full bg-zinc-100 object-cover dark:bg-zinc-800" />
+                    </div>
+                    <div class="absolute right-0">
+                      <button id="theme-toggle" type="button" aria-label="Alternar tema" class="group rounded-full bg-white/90 px-3 py-2 shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm transition dark:bg-zinc-800/90 dark:ring-white/10 dark:hover:ring-white/20">
+                        <!-- Sol -->
+                        <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-6 w-6 fill-zinc-100 stroke-zinc-500 transition group-hover:fill-zinc-200 group-hover:stroke-zinc-700 dark:hidden [@media(prefers-color-scheme:dark)]:fill-teal-50 [@media(prefers-color-scheme:dark)]:stroke-teal-500 [@media(prefers-color-scheme:dark)]:group-hover:fill-teal-50 [@media(prefers-color-scheme:dark)]:group-hover:stroke-teal-600">
+                          <path d="M8 12.25A4.25 4.25 0 0 1 12.25 8v0a4.25 4.25 0 0 1 4.25 4.25v0a4.25 4.25 0 0 1-4.25 4.25v0A4.25 4.25 0 0 1 8 12.25v0Z" />
+                          <path d="M12.25 3v1.5M21.5 12.25H20M18.791 18.791l-1.06-1.06M18.791 5.709l-1.06 1.06M12.25 20v1.5M4.5 12.25H3M6.77 6.77 5.709 5.709M6.77 17.73l-1.061 1.061" fill="none" />
+                        </svg>
+                        <!-- Lua -->
+                        <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="hidden h-6 w-6 fill-zinc-700 stroke-zinc-500 transition not-[@media_(prefers-color-scheme:dark)]:fill-teal-400/10 not-[@media_(prefers-color-scheme:dark)]:stroke-teal-500 dark:block [@media(prefers-color-scheme:dark)]:group-hover:stroke-zinc-400">
+                          <path d="M17.25 16.22a6.937 6.937 0 0 1-9.47-9.47 7.451 7.451 0 1 0 9.47 9.47ZM12.75 7C17 7 17 2.75 17 2.75S17 7 21.25 7C17 7 17 11.25 17 11.25S17 7 12.75 7Z" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="flex-auto">
+          <div class="mt-16 sm:mt-32 sm:px-8">
+            <div class="mx-auto w-full max-w-7xl lg:px-8">
+              <div class="relative px-4 sm:px-8 lg:px-12">
+                <div class="mx-auto max-w-2xl lg:max-w-5xl">
+                  <div class="grid grid-cols-1 gap-y-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-12">
+                    <!-- Baralho de fotos (js/photo-deck.js). A primeira fica em cima. -->
+                    <div class="lg:pl-20">
+                      <div class="flex flex-col items-center">
+                        <button id="photo-deck" type="button" aria-label="Mostrar a próxima foto" class="group relative aspect-4/5 w-full max-w-xs cursor-pointer rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-teal-500 lg:max-w-sm">
+                          <div class="deck-card"><img src="/img/photos/image-1.webp" alt="Mesa com pastas, anotações e celular" width="575" height="720" fetchpriority="high" /></div>
+                          <div class="deck-card"><img src="/img/photos/image-3.webp" alt="Diagrama de integração de sistemas desenhado a lápis" width="720" height="902" loading="lazy" /></div>
+                          <div class="deck-card"><img src="/img/photos/image-4.webp" alt="Conversa no celular ao lado de um checklist" width="720" height="902" loading="lazy" /></div>
+                          <div class="deck-card"><img src="/img/photos/image-6.webp" alt="Proposta comercial impressa com anotações" width="720" height="902" loading="lazy" /></div>
+                          <div class="deck-card"><img src="/img/photos/image-7.webp" alt="Caderno com rascunhos riscados até sobrar o essencial" width="720" height="902" loading="lazy" /></div>
+                          <div class="deck-card"><img src="/img/photos/image-8.webp" alt="Fluxograma de post-its na parede" width="720" height="902" loading="lazy" /></div>
+                          <div class="deck-card"><img src="/img/photos/image-2.webp" alt="Fichário de fichas organizado" width="575" height="720" loading="lazy" /></div>
+                          <div class="deck-card"><img src="/img/photos/image-5.webp" alt="Quadro de tarefas com post-its" width="575" height="720" loading="lazy" /></div>
+                          <div class="deck-card"><img src="/img/photos/image-9.webp" alt="Pastas de arquivo organizadas na prateleira" width="720" height="902" loading="lazy" /></div>
+                        </button>
+                        <p class="mt-14 text-xs text-zinc-500 dark:text-zinc-400">
+                          Clique nas fotos para embaralhar
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Apresentação -->
+                    <div class="lg:order-first lg:row-span-2">
+                      <h1 class="text-2xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
+                        Sobre mim:<br />
+                        Aleksandr Kopelevitch (Ale Kop)
+                      </h1>
+                      <div class="mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">
+                        <p>
+                          Foi em 2001 que comecei a atender empresas, criando softwares ainda em Visual Basic,
+                          ASP/VBScript (as vezes com uma pitada de
+                          <a href="https://nullprogram.com/blog/2010/10/18/" title="Exemplo do que eram os Java Applets" target="_blank">Java Applets</a>
+                          🫠). Eu achava demais resolver um problema do mundo real, "apenas" com bits e bytes
+                          virtuais.
+                        </p>
+                        <p>
+                          Naquela época não fazia a menor ideia que, na verdade, meu superpoder é
+                          <strong>entender os problemas</strong> das pessoas e dos negócios, para
+                          <strong>conseguir traduzir</strong> em software.
+                        </p>
+                        <p>
+                          Trabalhar com tecnologia é só a metade do caminho para qualquer um que queira se destacar na
+                          área. Saber se comunicar e se conectar com as pessoas é o que ajuda a completar o caminho.
+                        </p>
+                        <p>
+                          Desde então, participei do planejamento e execução de dezenas de aplicações, sites e projetos
+                          de automação
+                        </p>
+                        <p>
+                          No mesmo período, integrei sistemas em empresas de todos os tamanhos, com Digibee, SAP, filas
+                          e bancos de dados, e vendi e escrevi muitas propostas. Por isso entendo o negócio antes de
+                          entender a tecnologia.
+                        </p>
+                        <p>
+                          Hoje, pela AKOP, junto as duas coisas. Conversas no WhatsApp, planilhas, pastas no Drive e o
+                          que está na cabeça das pessoas viram registro, processo e ação, sem trocar os sistemas que a
+                          empresa já usa. A regra vem antes da IA: a automação faz só o que foi combinado, com
+                          confirmação e registro de tudo.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="space-y-16 lg:pl-20">
+                      <!-- Contato -->
+                      <ul role="list">
+                        <li class="flex">
+                          <a href="https://linkedin.com/in/alekop" class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" class="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500">
+                              <path d="M18.335 18.339H15.67v-4.177c0-.996-.02-2.278-1.39-2.278-1.389 0-1.601 1.084-1.601 2.205v4.25h-2.666V9.75h2.56v1.17h.035c.358-.674 1.228-1.387 2.528-1.387 2.7 0 3.2 1.778 3.2 4.091v4.715zM7.003 8.575a1.546 1.546 0 01-1.548-1.549 1.548 1.548 0 111.547 1.549zm1.336 9.764H5.666V9.75H8.34v8.589zM19.67 3H4.329C3.593 3 3 3.58 3 4.297v15.406C3 20.42 3.594 21 4.328 21h15.338C20.4 21 21 20.42 21 19.703V4.297C21 3.58 20.4 3 19.666 3h.003z" />
+                            </svg>
+                            <span class="ml-4">Siga no LinkedIn</span>
+                          </a>
+                        </li>
+                        <li class="mt-4 flex">
+                          <a href="https://x.com/alekopcom" class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" class="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500">
+                              <path d="M13.3174 10.7749L19.1457 4H17.7646L12.7039 9.88256L8.66193 4H4L10.1122 12.8955L4 20H5.38119L10.7254 13.7878L14.994 20H19.656L13.3171 10.7749H13.3174ZM11.4257 12.9738L10.8064 12.0881L5.87886 5.03974H8.00029L11.9769 10.728L12.5962 11.6137L17.7652 19.0075H15.6438L11.4257 12.9742V12.9738Z" />
+                            </svg>
+                            <span class="ml-4">Siga no X</span>
+                          </a>
+                        </li>
+                        <li class="mt-8 flex border-t border-zinc-100 pt-8 dark:border-zinc-700/40">
+                          <a href="mailto:contato@alekop.com" class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" class="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500">
+                              <path fill-rule="evenodd" d="M6 5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H6Zm.245 2.187a.75.75 0 0 0-.99 1.126l6.25 5.5a.75.75 0 0 0 .99 0l6.25-5.5a.75.75 0 0 0-.99-1.126L12 12.251 6.245 7.187Z" />
+                            </svg>
+                            <span class="ml-4">contato@alekop.com</span>
+                          </a>
+                        </li>
+                      </ul>
+
+                      <!-- Clientes -->
+                      <div class="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40">
+                        <h2 class="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-6 w-6 flex-none">
+                            <path d="M2.75 9.75a3 3 0 0 1 3-3h12.5a3 3 0 0 1 3 3v8.5a3 3 0 0 1-3 3H5.75a3 3 0 0 1-3-3v-8.5Z" class="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500" />
+                            <path d="M3 14.25h6.249c.484 0 .952-.002 1.316.319l.777.682a.996.996 0 0 0 1.316 0l.777-.682c.364-.32.832-.319 1.316-.319H21M8.75 6.5V4.75a2 2 0 0 1 2-2h2.5a2 2 0 0 1 2 2V6.5" class="stroke-zinc-400 dark:stroke-zinc-500" />
+                          </svg>
+                          <span class="ml-3">Alguns clientes e projetos</span>
+                        </h2>
+                        <ol class="mt-6 space-y-4">
+                          <li class="client">
+                            <div class="client-logo"><img src="/img/logos/logo-tdg.webp" alt="" width="188" height="90" loading="lazy" /></div>
+                            <dl class="flex flex-auto flex-col">
+                              <dt class="sr-only">Nome</dt>
+                              <dd class="client-name">TDG Informática</dd>
+                              <dt class="sr-only">Descrição</dt>
+                              <dd class="client-sector">Tecnologia e assistência técnica</dd>
+                            </dl>
+                          </li>
+                          <li class="client">
+                            <div class="client-logo"><img src="/img/logos/logo-arysta.webp" alt="" width="188" height="90" loading="lazy" /></div>
+                            <dl class="flex flex-auto flex-col">
+                              <dt class="sr-only">Nome</dt>
+                              <dd class="client-name">Arysta</dd>
+                              <dt class="sr-only">Descrição</dt>
+                              <dd class="client-sector">Agroquímica</dd>
+                            </dl>
+                          </li>
+                          <li class="client">
+                            <div class="client-logo"><img src="/img/logos/logo-iac.webp" alt="" width="188" height="90" loading="lazy" /></div>
+                            <dl class="flex flex-auto flex-col">
+                              <dt class="sr-only">Nome</dt>
+                              <dd class="client-name">Instituto Agronômico de Campinas</dd>
+                              <dt class="sr-only">Descrição</dt>
+                              <dd class="client-sector">Pesquisa agronômica</dd>
+                            </dl>
+                          </li>
+                          <li class="client">
+                            <div class="client-logo"><img src="/img/logos/logo-apta.webp" alt="" width="188" height="90" loading="lazy" /></div>
+                            <dl class="flex flex-auto flex-col">
+                              <dt class="sr-only">Nome</dt>
+                              <dd class="client-name">APTA SP</dd>
+                              <dt class="sr-only">Descrição</dt>
+                              <dd class="client-sector">Pesquisa em agronegócios</dd>
+                            </dl>
+                          </li>
+                          <li class="client">
+                            <div class="client-logo"><img src="/img/logos/logo-fundepag.webp" alt="" width="188" height="90" loading="lazy" /></div>
+                            <dl class="flex flex-auto flex-col">
+                              <dt class="sr-only">Nome</dt>
+                              <dd class="client-name">Fundepag</dd>
+                              <dt class="sr-only">Descrição</dt>
+                              <dd class="client-sector">Fundação de apoio à pesquisa</dd>
+                            </dl>
+                          </li>
+                          <li class="client">
+                            <div class="client-logo"><img src="/img/logos/logo-lider-leiloes.webp" alt="" width="188" height="90" loading="lazy" /></div>
+                            <dl class="flex flex-auto flex-col">
+                              <dt class="sr-only">Nome</dt>
+                              <dd class="client-name">Líder Leilões</dd>
+                              <dt class="sr-only">Descrição</dt>
+                              <dd class="client-sector">Leilões</dd>
+                            </dl>
+                          </li>
+                          <li class="client">
+                            <div class="client-logo"><img src="/img/logos/logo-capital-consultoria.webp" alt="" width="188" height="90" loading="lazy" /></div>
+                            <dl class="flex flex-auto flex-col">
+                              <dt class="sr-only">Nome</dt>
+                              <dd class="client-name">Capital Consultoria</dd>
+                              <dt class="sr-only">Descrição</dt>
+                              <dd class="client-sector">Consultoria</dd>
+                            </dl>
+                          </li>
+                          <li class="client">
+                            <div class="client-logo"><img src="/img/logos/logo-mossebo.webp" alt="" width="188" height="90" loading="lazy" /></div>
+                            <dl class="flex flex-auto flex-col">
+                              <dt class="sr-only">Nome</dt>
+                              <dd class="client-name">Mossebo Interior Design</dd>
+                              <dt class="sr-only">Descrição</dt>
+                              <dd class="client-sector">Design de interiores</dd>
+                            </dl>
+                          </li>
+                        </ol>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <footer class="mt-32 flex-none">
+          <div class="sm:px-8">
+            <div class="mx-auto w-full max-w-7xl lg:px-8">
+              <div class="border-t border-zinc-100 pt-10 pb-16 dark:border-zinc-700/40">
+                <div class="relative px-4 sm:px-8 lg:px-12">
+                  <div class="mx-auto max-w-2xl lg:max-w-5xl">
+                    <div class="flex flex-col items-center justify-between gap-6 md:flex-row">
+                      <div class="flex gap-6">
+                        <a href="https://linkedin.com/in/alekop" aria-label="Siga no LinkedIn" class="group -m-1 p-1">
+                          <svg viewBox="0 0 24 24" aria-hidden="true" class="h-6 w-6 fill-zinc-500 transition group-hover:fill-teal-500 dark:fill-zinc-400 dark:group-hover:fill-teal-400">
+                            <path d="M18.335 18.339H15.67v-4.177c0-.996-.02-2.278-1.39-2.278-1.389 0-1.601 1.084-1.601 2.205v4.25h-2.666V9.75h2.56v1.17h.035c.358-.674 1.228-1.387 2.528-1.387 2.7 0 3.2 1.778 3.2 4.091v4.715zM7.003 8.575a1.546 1.546 0 01-1.548-1.549 1.548 1.548 0 111.547 1.549zm1.336 9.764H5.666V9.75H8.34v8.589zM19.67 3H4.329C3.593 3 3 3.58 3 4.297v15.406C3 20.42 3.594 21 4.328 21h15.338C20.4 21 21 20.42 21 19.703V4.297C21 3.58 20.4 3 19.666 3h.003z" />
+                          </svg>
+                        </a>
+                        <a href="https://x.com/alekopcom" aria-label="Siga no X" class="group -m-1 p-1">
+                          <svg viewBox="0 0 24 24" aria-hidden="true" class="h-6 w-6 fill-zinc-500 transition group-hover:fill-teal-500 dark:fill-zinc-400 dark:group-hover:fill-teal-400">
+                            <path d="M13.3174 10.7749L19.1457 4H17.7646L12.7039 9.88256L8.66193 4H4L10.1122 12.8955L4 20H5.38119L10.7254 13.7878L14.994 20H19.656L13.3171 10.7749H13.3174ZM11.4257 12.9738L10.8064 12.0881L5.87886 5.03974H8.00029L11.9769 10.728L12.5962 11.6137L17.7652 19.0075H15.6438L11.4257 12.9742V12.9738Z" />
+                          </svg>
+                        </a>
+                      </div>
+                      <p class="text-sm text-zinc-400 dark:text-zinc-500">
+                        &copy; <span id="year">2026</span> Aleksandr Kopelevitch. Todos os direitos reservados.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>
